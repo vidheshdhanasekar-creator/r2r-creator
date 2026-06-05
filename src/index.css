@@ -1,0 +1,156 @@
+@import "tailwindcss";
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap');
+
+@theme {
+  --color-brand-primary: #FF6A00;
+  --color-brand-secondary: #FF8C1A;
+  --color-brand-accent: #FF3B00;
+  --color-brand-success: #22C55E;
+  --color-brand-warning: #F59E0B;
+  
+  --radius-20: 20px;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
+  --radius-3xl: 1.5rem;
+  
+  --font-sans: 'Inter', 'Poppins', 'Satoshi', sans-serif;
+}
+
+:root {
+  --bg-color: #0B0B0B;
+  --card-bg: rgba(20, 20, 20, 0.65);
+  --elevated-bg: rgba(26, 26, 26, 0.85);
+  --text-color: #FFFFFF;
+  --secondary-text: #A1A1A1;
+  --border-color: rgba(255, 255, 255, 0.08);
+  --primary-gradient: linear-gradient(135deg, #FF6A00, #FF8C1A, #FF3B00);
+}
+
+.dark {
+  --bg-color: #0B0B0B;
+  --card-bg: rgba(20, 20, 20, 0.65);
+  --elevated-bg: rgba(26, 26, 26, 0.85);
+  --text-color: #FFFFFF;
+  --secondary-text: #A1A1A1;
+  --border-color: rgba(255, 255, 255, 0.08);
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: 'Inter', 'Poppins', sans-serif;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  overflow-x: hidden;
+}
+
+.card-theme {
+  background-color: var(--card-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-20);
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-theme:hover {
+  border-color: rgba(255, 106, 0, 0.25);
+  box-shadow: 0 10px 30px -10px rgba(255, 106, 0, 0.12);
+  transform: translateY(-2px);
+}
+
+.border-theme {
+  border-color: var(--border-color);
+  transition: border-color 0.2s ease;
+}
+
+/* Glassmorphic card styling */
+.glass-card {
+  background: rgba(20, 20, 20, 0.75);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Gradient backgrounds */
+.bg-brand-gradient {
+  background: var(--primary-gradient);
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #222222;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #FF6A00;
+}
+
+/* Custom interactive calendar styles */
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+}
+
+/* Cinematic radial orange ambient glow background */
+.glow-radial-orange {
+  position: relative;
+}
+
+.glow-radial-orange::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 320px;
+  height: 320px;
+  background: radial-gradient(circle, rgba(255, 106, 0, 0.1) 0%, rgba(255, 59, 0, 0) 70%);
+  z-index: -1;
+  pointer-events: none;
+  filter: blur(30px);
+}
+
+/* Animated glow effects */
+.glow-effect {
+  position: relative;
+}
+
+.glow-effect::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  opacity: 0;
+  box-shadow: 0 0 25px 3px rgba(255, 106, 0, 0.25);
+  transition: opacity 0.3s ease;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.glow-effect:hover::after {
+  opacity: 1;
+}
+
+/* Button micro-interactions */
+.btn-premium-interactive {
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, opacity 0.2s ease;
+}
+.btn-premium-interactive:hover {
+  transform: translateY(-1.5px);
+  box-shadow: 0 8px 20px -6px rgba(255, 106, 0, 0.3);
+}
+.btn-premium-interactive:active {
+  transform: translateY(0px) scale(0.97);
+}
